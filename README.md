@@ -1,8 +1,6 @@
-# HomeLab Alertmanager
+# HomeLab Alertmanager <img src="docs/logos/png/gmail.png" alt="Gmail" width="80" align="right">
 
 Alertmanager 0.27.0 para el procesamiento y envío de alertas de Prometheus.
-
-![Gmail](docs/logos/png/gmail.png)
 
 ## Contenido
 
