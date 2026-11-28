@@ -4,7 +4,7 @@ Alertmanager 0.27.0 para el procesamiento y envío de alertas de Prometheus.
 
 ## Arquitectura y relaciones
 
-![Arquitectura HomeLab](docs/architecture.svg)
+![Diagrama de arquitectura y relaciones del HomeLab](docs/architecture.svg)
 
 ## Contenido
 
