@@ -4,6 +4,35 @@ Alertmanager 0.27.0 para el procesamiento y envío de alertas de Prometheus.
 
 ## Arquitectura y relaciones
 
+```mermaid
+flowchart LR
+	subgraph Sources[Fuentes de datos]
+		INV[Inversor Ingeteam]
+		HOST[Host Linux]
+	end
+	subgraph Collection[Recolección]
+		MODBUS[modbus_exporter :9602]
+		NODE[node_exporter :9100]
+	end
+	subgraph Monitoring[Observabilidad]
+		PROM[Prometheus]
+		GRAF[Grafana]
+		ALERT[Alertmanager]
+	end
+	subgraph Notifications[Notificaciones]
+		POSTFIX[Postfix relay :25]
+		GMAIL[Gmail SMTP TLS :587]
+	end
+	INV -->|Modbus TCP 502| MODBUS
+	HOST -->|Métricas del host| NODE
+	MODBUS -->|/modbus| PROM
+	NODE -->|/metrics| PROM
+	PROM -->|PromQL| GRAF
+	PROM -->|Alertas firing/resolved| ALERT
+	ALERT -->|SMTP localhost:25| POSTFIX
+	POSTFIX -->|SMTP TLS 587| GMAIL
+```
+
 ![Diagrama de arquitectura y relaciones del HomeLab](docs/architecture.svg)
 
 ## Contenido
